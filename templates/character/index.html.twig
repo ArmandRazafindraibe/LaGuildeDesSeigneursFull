@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Characters{% endblock %}
+
+{% block body %}
+
+    <h1 class="text-center" >Liste des Characters</h1>
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Surname</th>
+                <th>Caste</th>
+                <th>Knowledge</th>
+                <th>Intelligence</th>
+                <th>Strength</th>
+                <th>Modification</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for character in characters %}
+            <tr>
+                {% if character.kind == 'Dame' %}
+                    <td><strong>{{ character.kind }}</strong></td>
+                {% else %}
+                    <td>{{ character.kind }}</td>
+                {% endif %}
+                <td><a href="{{ path('app_character_show', {'id': character.id}) }}">{{ character.name }}</a></td>
+                <td>{{ character.slug }}</td>
+                <td>{{ character.surname }}</td>
+                <td>{{ character.caste }}</td>
+                <td>{{ character.knowledge }}</td>
+                <td>{{ character.intelligence }}</td>
+                <td>{{ character.strength }}</td>
+                <td>{{ character.creation ? character.creation|date('d/m/Y', timezone="Europe/Paris") : '' }}</td>
+                <td>{{ character.modification ? character.modification|date('d/m/Y', timezone="Europe/Paris"): '' }}</td>
+                <td>
+                    <a href="{{ path('app_character_edit', {'id': character.id}) }}">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="14">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <div class="text-center">
+        <a  href="{{ path('app_character_new') }}" class="btn btn-primary">Nouveau Character</a>
+    </div>
+{% endblock %}

@@ -18,17 +18,22 @@
             >
         </div>
 
-        <div class="mb-4">
-            <p>Je m'appelle <strong>{{ character.name }}</strong>.</p>
-            <p>Je fais partie de <strong>La Guilde des Seigneurs</strong> !</p>
-            <p>Je suis un Seigneur de la caste <strong>{{ character.caste }}</strong>.</p>
-            <p>Mon surnom est <strong>{{ character.surname }}</strong>.</p>
-            <p>Mon intelligence est de <strong>{{ character.intelligence }}</strong> et ma force de <strong>{{ character.strength }}</strong>.</p>
-            <p>Je suis assez fort dans <strong>{{ character.knowledge }}</strong>.</p>
+         <div class="text-center">
+            Je m'appelle <strong>{{ character.name }}</strong>.<br>
+            Je fais partie de La Guilde des Seigneurs !<br>
+            Je suis {{ feminin(character.kind, 'un') }} <strong>{{ character.kind }}</strong> de la caste <strong>{{ character.caste }}</strong>.<br>
+            Mon surnom est <strong>{{ character.surname }}</strong>.<br>
+            Mon intelligence est de <strong>{{ character.intelligence }}</strong> et ma force de <strong>{{ character.strength }}</strong>.<br>
+            Je suis assez {{ feminin(character.kind, 'fort') }} dans <strong>{{ character.knowledge }}</strong>.
+            J'ai une puissance de <strong>{{ character|puissance }}</strong>
         </div>
 
         <table class="table">
             <tbody>
+                <tr>
+                    <th>Identifier</th>
+                    <td>{{character.identifier|format_identifier }}</td>
+                </tr>
                 <tr>
                     <th>Nom</th>
                     <td>{{ character.name }}</td>
@@ -39,7 +44,7 @@
                 </tr>
                 <tr>
                     <th>Genre</th>
-                    <td>{{ character.kind }}</td>
+                    <td> {{ gender(character.kind)|raw }}{{ character.kind }}</td>
                 </tr>
                 <tr>
                     <th>Surnom</th>
@@ -61,14 +66,8 @@
                     <th>Force</th>
                     <td>{{ character.strength }}</td>
                 </tr>
-                <tr>
-                    <th>Création</th>
-                    <td>{{ character.creation ? character.creation|date('d/m/Y', 'Europe/Paris') : '' }}</td>
-                </tr>
-                <tr>
-                    <th>Modification</th>
-                    <td>{{ character.modification ? character.modification|date('d/m/Y', 'Europe/Paris') : '' }}</td>
-                </tr>
+                
+                
             </tbody>
         </table>
 

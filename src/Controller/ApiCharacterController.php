@@ -25,7 +25,7 @@ final class ApiCharacterController extends AbstractController
             ]
         );
         
-        return $this->render('api-character/index.html.twig', [
+        return $this->render('api-character/index1.html.twig', [
             'characters' => $response->toArray(),
         ]);
     }
@@ -144,4 +144,6 @@ final class ApiCharacterController extends AbstractController
             'number' => $number,
         ]);
     }
+
+    
 }

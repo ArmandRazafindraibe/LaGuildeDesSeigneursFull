@@ -1,0 +1,14 @@
+<div class="mb-3">
+<label for="{{ name }}" class="form-label">
+{{ label }}
+{% if required %}<span class="text-danger">*</span>{% endif %}
+</label>
+<input
+type="{{ type }}"
+id="{{ name }}"
+name="{{ name }}"
+class="form-control"
+value="{{ value }}"
+{% if required %}required{% endif %}
+>
+</div>

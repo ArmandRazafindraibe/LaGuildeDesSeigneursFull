@@ -1,4 +1,17 @@
 {{ form_start(form) }}
     {{ form_widget(form) }}
+        <form method="post">
+        <twig:FormField
+            label="Nom du personnage"
+            name="name"
+            :required="true"
+            />
+            <twig:FormField
+                label="Intelligence"
+                name="intelligence"
+                type="number"
+                />
+        <twig:Button label="Créer" type="success" />
+    </form>
     <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
 {{ form_end(form) }}

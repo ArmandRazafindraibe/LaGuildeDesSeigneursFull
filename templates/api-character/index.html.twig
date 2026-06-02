@@ -11,6 +11,7 @@
         <button type="button" class="btn btn-primary" onclick="goToLifeAbove()">Filtrer</button>
     </div>
 
+
     <script>
         function goToLifeAbove() {
             const number = document.getElementById('lifeNumber').value;
@@ -37,6 +38,7 @@
             </tr>
         </thead>
         <tbody>
+        
         {% for character in characters %}
             <tr>
                 {% if character.kind == 'Dame' %}
@@ -68,4 +70,5 @@
     <div class="text-center">
         <a href="{{ path('api_character_new') }}" class="btn btn-primary">Nouveau Character</a>
     </div>
+    
 {% endblock %}

@@ -5,7 +5,7 @@
 {% block body %}
 
     <h1 class="text-center">Liste des Characters de points de vie supérieurs à {{ number }}</h1>
-
+    
     <table class="table text-center">
         <thead>
             <tr>
@@ -33,7 +33,7 @@
                 {% endif %}
 
                 <td>
-                    <a href="{{ path('api_character_show', {'id': character.id}) }}">
+                    <a href="{{ path('api_character_show', {'identifier': character.identifier}) }}">
                         {{ character.name }}
                     </a>
                 </td>
@@ -47,7 +47,7 @@
                 <td>{{ character.creation ? character.creation|date('d/m/Y', timezone='Europe/Paris') : '' }}</td>
                 <td>{{ character.modification ? character.modification|date('d/m/Y', timezone='Europe/Paris') : '' }}</td>
                 <td>
-                    <a href="{{ path('api_character_edit', {'id': character.id}) }}" class="btn btn-primary">Modifier</a>
+                    <a href="{{ path('api_character_edit', {'identifier': character.identifier}) }}" class="btn btn-primary">Modifier</a>
                     <a href="{{ path('api_character_delete', {'identifier': character.identifier}) }}" class="btn btn-warning">Supprimer</a>
                 </td>
             </tr>
@@ -61,5 +61,13 @@
 
     <div class="text-center">
         <a href="{{ path('api_character_new') }}" class="btn btn-primary">Nouveau Character</a>
+    </div>
+    
+    <div class="row">
+        {% for character in characters %}
+            <div class="col-md-4">
+                <twig:CharacterCard character="{{ character }}" />
+            </div>
+        {% endfor %}
     </div>
 {% endblock %}

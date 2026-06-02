@@ -1,0 +1,19 @@
+<div class="card character-card">
+    {% if character.image %}
+        <img src="{{ character.image }}" class="card-img-top" alt="{{ character.name }}">
+    {% endif %}
+    <div class="card-body">
+        <h3 class="card-title">{{ character.name }}</h3>
+        <p class="card-text">{{ character.surname }}</p>
+        <p class="text-muted">{{ character.kind }}</p>
+
+        
+        {% if showActions %}
+            <twig:Button
+                label="Voir"
+                type="primary"
+                url="{{ path('app_character_show', {id: character.id}) }}"
+            />
+        {% endif %}
+    </div>
+</div>

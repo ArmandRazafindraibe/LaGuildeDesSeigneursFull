@@ -6,6 +6,20 @@
 
     <h1 class="text-center" >Liste des Characters</h1>
 
+    <div class="text-center mb-4">
+        <input type="number" id="lifeNumber" min="1" class="form-control d-inline-block w-auto" placeholder="Life above">
+        <button type="button" class="btn btn-primary" onclick="goToLifeAbove()">Filtrer</button>
+    </div>
+
+    <script>
+        function goToLifeAbove() {
+            const number = document.getElementById('lifeNumber').value;
+            if (number) {
+                window.location.href = "{{ path('api_character_life_above', {'number': 999999}) }}".replace('999999', number);
+            }
+        }
+    </script>
+
     <table class="table text-center" >
         <thead>
             <tr>

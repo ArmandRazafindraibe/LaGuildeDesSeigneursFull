@@ -31,6 +31,7 @@ class ApiCharacterType extends AbstractType
                     'max' => 250,
                 ],
             ])
+            ->add('life', IntegerType::class)
             ->add('strength', IntegerType::class, [
                 'required' => false,
                 'label' => 'Niveau de force',

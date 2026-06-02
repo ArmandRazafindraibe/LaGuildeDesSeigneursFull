@@ -16,6 +16,15 @@ class CharacterRepository extends ServiceEntityRepository
         parent::__construct($registry, Character::class);
     }
 
+    public function findLifeAbove(int $life): array
+    {
+        return $this->createQueryBuilder('c')
+            ->andWhere('c.life > :life')
+            ->setParameter('life', $life)
+            ->orderBy('c.life', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
     
 //    /**
 //     * @return Character[] Returns an array of Character objects

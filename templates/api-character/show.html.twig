@@ -1,17 +1,36 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Character{% endblock %}
+{% block title %}Personnage{% endblock %}
 
 {% block body %}
     
-    <h1>Character</h1>
+    <h1 class="text-center">Personnage</h1>
+
     <div class="col-6 offset-3">
-        <img id="photo" alt="Image character :{{character.image}}" src="http://127.0.0.1:8002/medias{{character.image}}" >
+
+        <div class="text-center mb-4">
+            <img
+                id="photo"
+                alt="Image du personnage {{ character.name }}"
+                src="{{ 'https://la-guilde-des-seigneurs.com/medias' ~ character.image }}"
+                class="img-fluid rounded"
+                style="max-width: 300px; height: auto;"
+            >
+        </div>
+
+        <div class="mb-4">
+            <p>Je m'appelle <strong>{{ character.name }}</strong>.</p>
+            <p>Je fais partie de <strong>La Guilde des Seigneurs</strong> !</p>
+            <p>Je suis un Seigneur de la caste <strong>{{ character.caste }}</strong>.</p>
+            <p>Mon surnom est <strong>{{ character.surname }}</strong>.</p>
+            <p>Mon intelligence est de <strong>{{ character.intelligence }}</strong> et ma force de <strong>{{ character.strength }}</strong>.</p>
+            <p>Je suis assez fort dans <strong>{{ character.knowledge }}</strong>.</p>
+        </div>
 
         <table class="table">
             <tbody>
                 <tr>
-                    <th>Name</th>
+                    <th>Nom</th>
                     <td>{{ character.name }}</td>
                 </tr>
                 <tr>
@@ -19,11 +38,11 @@
                     <td>{{ character.slug }}</td>
                 </tr>
                 <tr>
-                    <th>Kind</th>
+                    <th>Genre</th>
                     <td>{{ character.kind }}</td>
                 </tr>
                 <tr>
-                    <th>Surname</th>
+                    <th>Surnom</th>
                     <td>{{ character.surname }}</td>
                 </tr>
                 <tr>
@@ -31,7 +50,7 @@
                     <td>{{ character.caste }}</td>
                 </tr>
                 <tr>
-                    <th>Knowledge</th>
+                    <th>Connaissance</th>
                     <td>{{ character.knowledge }}</td>
                 </tr>
                 <tr>
@@ -39,28 +58,31 @@
                     <td>{{ character.intelligence }}</td>
                 </tr>
                 <tr>
-                    <th>Strength</th>
+                    <th>Force</th>
                     <td>{{ character.strength }}</td>
                 </tr>
-        
                 <tr>
-                    <th>Creation</th>
-                    <td>{{ character.creation ? character.creation|date('d/m/Y', timezone="Europe/Paris") : '' }}</td>
+                    <th>Création</th>
+                    <td>{{ character.creation ? character.creation|date('d/m/Y', 'Europe/Paris') : '' }}</td>
                 </tr>
                 <tr>
                     <th>Modification</th>
-                    <td>{{ character.modification ? character.modification|date('d/m/Y', timezone="Europe/Paris") : '' }}</td>
+                    <td>{{ character.modification ? character.modification|date('d/m/Y', 'Europe/Paris') : '' }}</td>
                 </tr>
             </tbody>
         </table>
 
-        <a href="{{ path('api_character_index') }}">Retour à la liste</a>
-        <div class="text-center vertical-align" >
-            <a href="{{ path('api_character_edit', {'identifier': character.identifier}) }}" class="btn btn-primary">Modifier</a>
+        <div class="text-center mb-3">
+            <a href="{{ path('api_character_index') }}" class="btn btn-secondary">Retour à la liste</a>
+        </div>
+
+        <div class="text-center d-flex justify-content-center gap-2">
+            <a href="{{ path('api_character_edit', {'identifier': character.identifier}) }}" class="btn btn-primary">
+                Modifier
+            </a>
             {{ include('api-character/_delete_form.html.twig') }}
-        </div >
-        
+        </div>
+
     </div>
-    
 
 {% endblock %}

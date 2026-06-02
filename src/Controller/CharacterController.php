@@ -96,4 +96,13 @@ final class CharacterController extends AbstractController
 
         return $this->redirectToRoute('app_character_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/life/{number}', name: 'app_character_life_above', requirements: ['number' => '\d+'], methods: ['GET'])]
+    public function lifeAbove(int $number, CharacterRepository $characterRepository): Response
+    {
+        return $this->render('character/life_above.html.twig', [
+            'characters' => $characterRepository->findLifeAbove($number),
+            'number' => $number,
+        ]);
+    }
 }

@@ -127,4 +127,21 @@ final class ApiCharacterController extends AbstractController
 
         return $this->redirectToRoute('api_character_index', [], Response::HTTP_SEE_OTHER);
     }
+
+    #[Route('/life/{number}', name: 'api_character_life_above', requirements: ['number' => '\d+'], methods: ['GET'])]
+    public function lifeAbove(Request $request, int $number): Response
+    {
+        $response = $this->client->request(
+            'GET',
+            $this->getParameter('app.api_url') . '/characters/life/' . $number,
+            [
+                'auth_bearer' => $request->getSession()->get('token'),
+            ]
+        );
+
+        return $this->render('api-character/life_above.html.twig', [
+            'characters' => $response->toArray(),
+            'number' => $number,
+        ]);
+    }
 }

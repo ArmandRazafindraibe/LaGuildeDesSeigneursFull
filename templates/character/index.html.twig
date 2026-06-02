@@ -6,6 +6,19 @@
 
     <h1 class="text-center" >Liste des Characters</h1>
 
+    <div class="text-center mb-4">
+        <input type="number" id="lifeNumber" min="1" class="form-control d-inline-block w-auto" placeholder="Life above">
+        <button type="button" class="btn btn-primary" onclick="goToLifeAbove()">Filtrer</button>
+    </div>
+
+    <script>
+        function goToLifeAbove() {
+            const number = document.getElementById('lifeNumber').value;
+            if (number) {
+                window.location.href = "{{ path('app_character_life_above', {'number': 999999}) }}".replace('999999', number);
+            }
+        }
+    </script>
     <table class="table text-center" >
         <thead>
             <tr>
@@ -39,7 +52,8 @@
                 <td>{{ character.creation ? character.creation|date('d/m/Y', timezone="Europe/Paris") : '' }}</td>
                 <td>{{ character.modification ? character.modification|date('d/m/Y', timezone="Europe/Paris"): '' }}</td>
                 <td>
-                    <a href="{{ path('app_character_edit', {'id': character.id}) }}">Modifier</a>
+                    <a href="{{ path('app_character_edit', {'id': character.id}) }}" class="btn btn-primary">Modifier</a>
+                    <a href="{{ path('app_character_delete', {'id': character.id}) }}" class="btn btn-warning">Supprimer</a>
                 </td>
             </tr>
         {% else %}
@@ -52,4 +66,5 @@
     <div class="text-center">
         <a  href="{{ path('app_character_new') }}" class="btn btn-primary">Nouveau Character</a>
     </div>
+   
 {% endblock %}
